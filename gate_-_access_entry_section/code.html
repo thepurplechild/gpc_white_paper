@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Gate - Access Entry</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;family=IBM+Plex+Sans:wght@300;400;600&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../globals/interactions.css">
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="../globals/interactions.js" defer></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13a4ec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#0B0E11",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono-style": ["Inter", "monospace"],
+                        "subtext": ["IBM Plex Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0E11;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .cursor-blink {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background-color: #13a4ec;
+            margin-left: 4px;
+            vertical-align: middle;
+            animation: blink 1.2s step-end infinite;
+        }
+
+        @keyframes blink {
+
+            from,
+            to {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .edge-mask-top {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 15vh;
+            background: linear-gradient(to bottom, #0B0E11 0%, transparent 100%);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .edge-mask-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 15vh;
+            background: linear-gradient(to top, #0B0E11 0%, transparent 100%);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .letter-spacing-wide {
+            letter-spacing: 0.15em;
+        }
+
+        .letter-spacing-v-wide {
+            letter-spacing: 0.3em;
+        }
+
+        /* Custom focused input glow */
+        .access-input:focus {
+            box-shadow: 0 0 15px rgba(19, 164, 236, 0.15);
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-white font-display scroll-snap-enabled">
+    <section class="section-block">
+        <!-- Top Navigation Placeholder (Hidden or Minimal as per description) -->
+        <!-- The user requested "no scroll indicators or navigation", but keeping the structure clean. -->
+        <main
+            class="relative flex h-screen w-full flex-col items-center justify-center overflow-hidden bg-background-light dark:bg-background-dark">
+            <!-- Edge Masks for Cinematic Feel -->
+            <div class="edge-mask-top"></div>
+            <div class="edge-mask-bottom"></div>
+            <!-- Ambient Background Pattern -->
+            <div class="absolute inset-0 opacity-10 pointer-events-none"
+                data-alt="Soft blue radial glow background pattern"
+                style="background-image: radial-gradient(circle at 50% 50%, #13a4ec22 0%, transparent 70%);">
+            </div>
+            <!-- Central Content Container -->
+            <div class="z-20 flex flex-col items-center text-center px-6">
+                <!-- Hero Headline Section -->
+                <div class="mb-8">
+                    <h1
+                        class="text-4xl md:text-6xl lg:text-7xl font-black tracking-widest text-white font-mono-style uppercase letter-spacing-v-wide">
+                        GP CONSTELLATION<span class="cursor-blink"></span>
+                    </h1>
+                </div>
+                <!-- Subtext Stack -->
+                <div class="flex flex-col gap-1 mb-12">
+                    <p
+                        class="text-xs md:text-sm font-light text-primary/80 font-subtext letter-spacing-wide tracking-[0.4em] uppercase">
+                        Private Market Infrastructure
+                    </p>
+                    <p class="text-[10px] md:text-xs font-normal text-white/40 font-subtext tracking-[0.6em] uppercase">
+                        Delhi NCR Node
+                    </p>
+                </div>
+                <!-- AccessGateModal (Minimalist Input) -->
+                <div class="w-full max-w-md transition-all duration-700">
+                    <div class="relative group">
+                        <div
+                            class="absolute -inset-0.5 bg-primary/20 rounded-lg blur opacity-0 group-hover:opacity-100 transition duration-1000 group-focus-within:opacity-100">
+                        </div>
+                        <div class="relative flex items-center">
+                            <div class="absolute left-4 text-white/30 material-symbols-outlined text-sm">
+                                lock
+                            </div>
+                            <input autocomplete="off"
+                                class="access-input w-full bg-[#161a1f] border border-white/5 rounded-lg py-4 pl-12 pr-12 text-center text-sm tracking-[0.3em] font-subtext text-white placeholder:text-white/20 focus:outline-none focus:border-primary/40 focus:ring-0 transition-all uppercase"
+                                placeholder="ENTER ACCESS CODE" type="text" />
+                            <button class="absolute right-4 text-primary/40 hover:text-primary transition-colors">
+                                <span class="material-symbols-outlined text-xl">
+                                    arrow_forward
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Subtle Helper Text -->
+                    <div class="mt-6">
+                        <p class="text-[9px] uppercase tracking-[0.2em] text-white/20 font-subtext">
+                            Authorized Personnel Only • Secure Terminal 0-1
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <!-- Corner Accents (High-end aesthetic detail) -->
+            <div class="absolute top-10 left-10 w-8 h-8 border-t border-l border-white/10 pointer-events-none"></div>
+            <div class="absolute top-10 right-10 w-8 h-8 border-t border-r border-white/10 pointer-events-none"></div>
+            <div class="absolute bottom-10 left-10 w-8 h-8 border-b border-l border-white/10 pointer-events-none"></div>
+            <div class="absolute bottom-10 right-10 w-8 h-8 border-b border-r border-white/10 pointer-events-none">
+            </div>
+        </main>
+        <!-- Hidden Footer as requested for "ultra-minimal" atmosphere, but consistent with structure -->
+        <footer
+            class="fixed bottom-4 w-full flex justify-between px-10 text-[9px] text-white/10 font-subtext uppercase tracking-widest pointer-events-none">
+            <div>© 2024 GP Constellation</div>
+            <div>System Status: Nominal</div>
+        </footer>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const accessInput = document.querySelector('.access-input');
+
+            // 1. Disable scroll until user clicks the access code input
+            const checkLenis = setInterval(() => {
+                if (window.lenis) {
+                    window.lenis.stop();
+                    clearInterval(checkLenis);
+                }
+            }, 100);
+
+            accessInput.addEventListener('click', () => {
+                if (window.lenis) {
+                    window.lenis.start();
+                    // Optional: remove this listener after it fires once
+                }
+            }, { once: true });
+
+            // 2. Add subtle cursor pull toward the input field
+            const container = accessInput.closest('.group');
+            window.addEventListener('mousemove', (e) => {
+                const rect = container.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+
+                const dist = Math.hypot(e.clientX - centerX, e.clientY - centerY);
+                const pullRadius = 300;
+
+                if (dist < pullRadius) {
+                    const pullStrength = (1 - dist / pullRadius) * 20; // Max 20px pull
+                    const angle = Math.atan2(centerY - e.clientY, centerX - e.clientX);
+
+                    const pullX = Math.cos(angle) * pullStrength;
+                    const pullY = Math.sin(angle) * pullStrength;
+
+                    const cursor = document.querySelector('.custom-cursor');
+                    if (cursor) {
+                        gsap.to(cursor, {
+                            x: e.clientX + pullX,
+                            y: e.clientY + pullY,
+                            duration: 0.2,
+                            overwrite: 'auto'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

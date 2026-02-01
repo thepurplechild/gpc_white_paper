@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Discreet Horizons | Luxury Private Terminal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;family=IBM+Plex+Sans:wght@300;400&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="../globals/interactions.css">
+  <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="../globals/interactions.js" defer></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#a08c5a",
+            "background-light": "#f7f7f6",
+            "background-dark": "#0B0E11",
+          },
+          fontFamily: {
+            "display": ["Inter", "sans-serif"],
+            "body": ["IBM Plex Sans", "sans-serif"]
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+  <style>
+    .grain-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.05;
+      background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuB2JyFKhuk25VqqoK_H8p_XL8GhYDQdbNBkXuNRGI3scDk8ouRtHFQACeh5Q4tXcGlEQBeJqlDgX_GAdq8oeRh0wW9SGLaafkU4sJi-obMyaI_lIvwBxPtO4Wf0id5Ar1SO2LvfMQDYbe560GnpzRvp_snaM6uBOsRJ5HebvMkHdHcOkA_2FMIY-3v2njple79cXuoTRHfolF1-9jzCWLa9nKCyM3h6UA32YOo_Vptcc0lk2rXWtylI31MVWaqfKn8JJ5ZQycGkTG29)
+    }
+
+    .letter-spacing-widest {
+      letter-spacing: 0.15em
+    }
+  </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-white overflow-x-hidden scroll-snap-enabled">
+  <section class="section-block">
+    <!-- Hero Section Container -->
+    <div class="relative min-h-screen w-full flex flex-col items-center justify-center px-6 overflow-hidden">
+      <!-- Subtle Grain Overlay -->
+      <div class="grain-overlay"></div>
+      <!-- Layout Container -->
+      <div class="relative z-10 flex flex-col items-center max-w-4xl w-full text-center">
+        <!-- Headline: Inter Tight Style (Inter with tighter tracking) -->
+        <h1
+          class="text-white text-5xl md:text-7xl lg:text-8xl font-black tracking-[-0.05em] uppercase leading-none mb-8">
+          DISCREET<br />HORIZONS
+        </h1>
+        <!-- Accent Line: SectionHeader Inspired -->
+        <div class="w-24 h-[1px] bg-primary mb-8"></div>
+        <!-- Body Text: IBM Plex Sans Style -->
+        <div class="max-w-xl">
+          <p class="font-body text-[#b6b1a4] text-lg md:text-xl font-light leading-relaxed tracking-wide">
+            Exclusivity and privacy at the edge of the world. Experience the bespoke nature of the terminal. The
+            ultimate sanctuary for the global elite.
+          </p>
+        </div>
+        <!-- Explore Button: HeroSection Inspired -->
+        <div class="mt-12">
+          <button
+            class="flex min-w-[180px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-8 bg-primary text-background-dark text-sm font-bold uppercase tracking-[0.2em] transition-all hover:bg-primary/90">
+            <span class="truncate">Enter Terminal</span>
+          </button>
+        </div>
+      </div>
+      <!-- Scroll Indicator -->
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-30">
+        <span class="text-[10px] uppercase tracking-[0.3em] font-bold">Scroll</span>
+        <span class="material-symbols-outlined text-sm">keyboard_double_arrow_down</span>
+  </section>
+  <!-- Content Section to demonstrate the dark matte flow -->
+  <section
+    class="section-block relative w-full bg-background-dark py-24 flex flex-col items-center border-t border-white/5">
+    <div class="max-w-[960px] w-full px-6 text-center">
+      <h4 class="text-primary text-xs font-bold leading-normal tracking-[0.4em] uppercase mb-4">#9F8C5A Accent Line</h4>
+      <p class="text-[#b6b1a4] text-base font-normal leading-relaxed max-w-2xl mx-auto">
+        Privacy redefined in the heart of the terminal. Our facilities offer unparalleled security and luxury, ensuring
+        your transit is as seamless as it is silent.
+      </p>
+    </div>
+    </div>
+  </section>
+  <!-- Footer -->
+  <div class="bg-background-dark border-t border-white/5">
+    <div class="max-w-[1200px] mx-auto">
+      <footer class="flex flex-col gap-10 px-10 py-16 text-center">
+        <div class="flex flex-wrap items-center justify-center gap-10">
+          <a class="text-[#b6b1a4] hover:text-primary transition-colors text-sm uppercase tracking-widest"
+            href="#">Privacy Policy</a>
+          <a class="text-[#b6b1a4] hover:text-primary transition-colors text-sm uppercase tracking-widest"
+            href="#">Contact</a>
+          <a class="text-[#b6b1a4] hover:text-primary transition-colors text-sm uppercase tracking-widest"
+            href="#">Membership</a>
+        </div>
+        <div class="flex flex-wrap justify-center gap-6">
+          <a class="group" href="#">
+            <div class="text-[#b6b1a4] group-hover:text-primary transition-colors">
+              <span class="material-symbols-outlined text-2xl">public</span>
+            </div>
+          </a>
+          <a class="group" href="#">
+            <div class="text-[#b6b1a4] group-hover:text-primary transition-colors">
+              <span class="material-symbols-outlined text-2xl">nest_eco_leaf</span>
+            </div>
+          </a>
+        </div>
+        <p class="text-[#4a4a4a] text-xs font-medium tracking-widest uppercase mt-4">
+          © 2024 Discreet Horizons. All rights reserved.
+        </p>
+      </footer>
+    </div>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>The Lock - Investor Filter Section</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../globals/interactions.css">
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="../globals/interactions.js" defer></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#a08c5a",
+                        "background-light": "#f7f7f6",
+                        "background-dark": "#0B0E11",
+                        "panel-dark": "#141821",
+                        "border-gold": "#9F8C5A",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "tight": ["Inter", "sans-serif"],
+                        "mono": ["IBM Plex Sans", "monospace"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .grainy-bg {
+            background-color: #0B0E11;
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuC_dfw6f4Hhr3xfKb7inJx73x7Uv9kGKthAB0za0ykqi33NTOKZp_iGgG9IwnEFy_u3xoiGjvCAcNvr3Gi0xgtmu80JmvLMG9SJ_p9PL2Hrs0iUIpcpyDNz4TiL-AQ2-FDESlGD8g-5mM8ujICLrgUmWri_ffV5cAmvTiBWu0MRRjrt_xLnicnHNIJsGw2_G1wSxKwLWbmMxFyFKJzVC3FX2k5UJAEkY8C2DxFH7mUGD2Iv0IEdBsUzAZOugcqBaWIoKCDSA5Vux_3O);
+            position: relative
+        }
+
+        .grainy-bg::before,
+        .grainy-bg::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 15%;
+            pointer-events: none;
+            z-index: 2
+        }
+
+        .grain_overlay {
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDw-KjhijhrfIUdddzXoV_3ddDZtMRPwbUgFVt601HI6WYncyENhqURjj15XuQddWSCbNNJ7dlPLWK-J1KYrGgsd7QM6915F7Ih4XueboVsnTKBv8ForWJx7S3sOqbyaMG9jIcLSbkSI66Tom_lapzbk_UUz9E6l_tA9gKlpQ6DUswNVxbnIGpN8N-lWFmdIgb6pptcvo-wXlE56RKHaALsaQcxw9AgVIO0bpPZI3WMrhm2iS1VXMVZL2R9fuVBbbUTeflG8roPU2Cd);
+            opacity: 0.05
+        }
+
+        .edge-mask-left {
+            left: 0;
+            background: linear-gradient(to right, #0B0E11, transparent)
+        }
+
+        .edge-mask-right {
+            right: 0;
+            background: linear-gradient(to left, #0B0E11, transparent)
+        }
+
+        .signal-underline {
+            border-bottom: 2px solid #9F8C5A;
+            display: inline-block;
+            padding-bottom: 4px
+        }
+
+        input::placeholder {
+            color: #4b4b4b
+        }
+    </style>
+</head>
+
+<body class="bg-background-dark font-display antialiased scroll-snap-enabled">
+    <section class="section-block">
+        <!-- Main Container Layer 6 -->
+        <div class="relative min-h-screen w-full grainy-bg flex flex-col items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 grain_overlay pointer-events-none"></div>
+            <div class="edge-mask-left absolute inset-y-0 w-1/4 pointer-events-none"></div>
+            <div class="edge-mask-right absolute inset-y-0 w-1/4 pointer-events-none"></div>
+            <!-- Navigation Placeholder -->
+            <div class="absolute top-0 w-full px-10 py-8 flex justify-between items-center z-50">
+                <div class="flex items-center gap-2 text-white/40">
+                    <span class="material-symbols-outlined text-sm">lock</span>
+                    <span class="text-[10px] tracking-[0.3em] font-medium uppercase">Encrypted Session</span>
+                </div>
+                <div class="text-white/40 text-[10px] tracking-[0.3em] uppercase">
+                    Terminal ID: 882-LX-09
+                </div>
+            </div>
+            <div class="layout-container flex h-full grow flex-col z-10 w-full max-w-[1200px] px-6">
+                <div class="flex flex-1 flex-col items-center justify-center py-20">
+                    <!-- Headline SignalLine -->
+                    <div class="flex flex-col items-center mb-16 text-center">
+                        <h2 class="text-white tracking-tight text-[32px] md:text-[42px] font-bold leading-tight pb-3">
+                            This network is not open. <br />
+                            <span class="signal-underline">Participation is vetted.</span>
+                        </h2>
+                        <p class="text-primary/60 text-xs tracking-[0.4em] uppercase mt-6 font-semibold">Verification
+                            Required for Entry</p>
+                    </div>
+                    <!-- CTA Section -->
+                    <div class="flex flex-col items-center gap-12 w-full max-w-2xl">
+                        <div class="group relative">
+                            <div
+                                class="absolute -inset-0.5 bg-primary/20 rounded-lg blur opacity-30 group-hover:opacity-60 transition duration-1000">
+                            </div>
+                            <button
+                                class="relative flex min-w-[320px] cursor-pointer items-center justify-center rounded-lg h-16 px-10 bg-background-dark border border-primary text-white text-base font-bold leading-normal tracking-[0.2em] transition-all hover:bg-primary/5">
+                                REQUEST INVESTOR ACCESS
+                            </button>
+                        </div>
+                        <!-- SecureForm Component (Visible Panel) -->
+                        <div
+                            class="w-full bg-panel-dark border border-white/5 rounded-xl shadow-2xl p-8 md:p-12 mt-10 relative overflow-hidden">
+                            <!-- Friction styling accents -->
+                            <div class="absolute top-0 left-0 w-1 h-full bg-primary/30"></div>
+                            <div class="absolute top-0 right-0 p-4">
+                                <span class="material-symbols-outlined text-primary/40 text-lg">shield_with_heart</span>
+                            </div>
+                            <div class="mb-10">
+                                <h3 class="text-white text-xl font-bold tracking-tight mb-2">Secure Access Form</h3>
+                                <p class="text-white/40 text-sm font-medium tracking-wide">Enter your credentials for
+                                    administrative vetting.</p>
+                            </div>
+                            <form id="secure-access-form" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10">
+                                <!-- Field: Name -->
+                                <div class="flex flex-col gap-2">
+                                    <label
+                                        class="text-white/60 font-tight text-[11px] uppercase tracking-[0.15em] font-bold">Full
+                                        Name</label>
+                                    <input
+                                        class="bg-transparent border-b border-white/10 text-white font-mono text-lg py-2 focus:outline-none focus:border-primary transition-colors placeholder:opacity-20"
+                                        placeholder="Entry Identity" type="text" />
+                                </div>
+                                <!-- Field: Firm -->
+                                <div class="flex flex-col gap-2">
+                                    <label
+                                        class="text-white/60 font-tight text-[11px] uppercase tracking-[0.15em] font-bold">Firm
+                                        / Family Office</label>
+                                    <input
+                                        class="bg-transparent border-b border-white/10 text-white font-mono text-lg py-2 focus:outline-none focus:border-primary transition-colors placeholder:opacity-20"
+                                        placeholder="Entity" type="text" />
+                                </div>
+                                <!-- Field: Typical Check Size -->
+                                <div class="flex flex-col gap-2">
+                                    <label
+                                        class="text-white/60 font-tight text-[11px] uppercase tracking-[0.15em] font-bold">Typical
+                                        Check Size</label>
+                                    <div class="relative">
+                                        <input
+                                            class="w-full bg-transparent border-b border-white/10 text-white font-mono text-lg py-2 focus:outline-none focus:border-primary transition-colors placeholder:opacity-20"
+                                            placeholder="$5M+" type="text" />
+                                        <div class="absolute right-0 bottom-2 text-primary/40">
+                                            <span class="material-symbols-outlined text-sm">expand_more</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Field: Who Referred You (Mandatory) -->
+                                <div class="flex flex-col gap-2 bg-primary/5 p-4 rounded border border-primary/20">
+                                    <label
+                                        class="text-primary font-tight text-[11px] uppercase tracking-[0.15em] font-bold">Who
+                                        Referred You? (Required)</label>
+                                    <input id="referral-input"
+                                        class="bg-transparent border-b border-primary/30 text-white font-mono text-lg py-2 focus:outline-none focus:border-primary transition-colors placeholder:text-primary/20"
+                                        placeholder="Referral ID or Name" type="text" />
+                                </div>
+                                <!-- Form Submit Button -->
+                                <div class="md:col-span-2 flex justify-center pt-8">
+                                    <button
+                                        class="w-full md:w-auto min-w-[240px] flex items-center justify-center gap-3 bg-primary text-background-dark font-bold text-sm tracking-[0.2em] py-4 px-8 rounded hover:brightness-110 transition-all"
+                                        type="submit">
+                                        SUBMIT FOR VETTING
+                                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                                    </button>
+                                </div>
+                            </form>
+                            <div class="mt-8 pt-6 border-t border-white/5 flex items-center justify-between">
+                                <div class="flex gap-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="size-1.5 rounded-full bg-primary animate-pulse"></div>
+                                        <span
+                                            class="text-[9px] text-white/30 uppercase tracking-widest font-mono">Secure
+                                            Node: 4.09</span>
+                                    </div>
+                                </div>
+                                <p class="text-[9px] text-white/30 uppercase tracking-widest font-mono">Vetting Period:
+                                    48-72 Hours</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Subtle Decorative Elements -->
+                    <div class="mt-20 flex flex-col items-center opacity-20">
+                        <div class="w-px h-24 bg-gradient-to-b from-primary to-transparent"></div>
+                        <div class="size-1.5 rounded-full border border-primary rotate-45 mt-2"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Background Image Element (Decorative/Thematic) -->
+            <div class="absolute bottom-0 right-0 w-1/3 h-1/2 opacity-10 pointer-events-none overflow-hidden">
+                <img class="object-cover w-full h-full mix-blend-overlay grayscale"
+                    data-alt="Digital circuit lines on dark background"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWnLElk6xcveTrSIaIrrYZthBaxzchDJpo5zTwtIZGzLkoCsMawFtehZFAcilxAGbkoiTjKDq7Vp45RFj6K6MT_PWl4yJfqQs23r_-NrQ02zjXVANpV8PJizePviq71olo2Gzm5a0xJIkbqQ0dSbLXYA4bq2B2EF9Iyv-KveeSLwbHwzuafWMPPNIR0zm8da1qL1bQXwgHnGaal-ZVc-GMEWRGdsU2qK7Bul1AF7YXKn4tpr3VyJfUo0mEZWKlE3___n-g_gphkuW7" />
+            </div>
+        </div>
+        <!-- Meta Information Text Component -->
+        <div class="bg-background-dark py-10 flex justify-center">
+            <div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+                <p
+                    class="text-[#b6b1a4] text-[10px] font-normal leading-normal px-4 text-center tracking-[0.5em] uppercase opacity-40">
+                    End of Transmission — Secure Terminal 092
+                </p>
+            </div>
+            <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const form = document.getElementById('secure-access-form');
+                    const referralInput = document.getElementById('referral-input');
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    const formContainer = form.closest('div.bg-panel-dark');
+
+                    form.addEventListener('submit', async (e) => {
+                        e.preventDefault();
+
+                        if (!referralInput.value.trim()) {
+                            // Shake form lightly on empty referral
+                            gsap.to(formContainer, {
+                                x: 10,
+                                duration: 0.1,
+                                repeat: 5,
+                                yoyo: true,
+                                ease: "power2.inOut",
+                                onComplete: () => gsap.set(formContainer, { x: 0 })
+                            });
+                            return;
+                        }
+
+                        // Normal Flow: Add 1.5 second delay before success
+                        const originalContent = submitBtn.innerHTML;
+                        submitBtn.disabled = true;
+                        submitBtn.innerHTML = `
+                    <span class="animate-spin material-symbols-outlined text-sm">progress_activity</span>
+                    VETTING IN PROGRESS...
+                `;
+
+                        await new Promise(resolve => setTimeout(resolve, 1500));
+
+                        // Success Confirmation
+                        formContainer.innerHTML = `
+                    <div class="flex flex-col items-center justify-center py-12 text-center">
+                        <div class="size-16 rounded-full bg-primary/20 flex items-center justify-center mb-6">
+                            <span class="material-symbols-outlined text-primary text-4xl">verified</span>
+                        </div>
+                        <h3 class="text-white text-2xl font-bold tracking-tight mb-4">Verification Submitted</h3>
+                        <p class="text-white/40 text-sm max-w-sm leading-relaxed mx-auto">
+                            Your credentials have been encrypted and sent for manual node verification. 
+                            Expect a response within 48-72 hours.
+                        </p>
+                        <button onclick="location.reload()" class="mt-8 text-primary/60 text-[10px] uppercase tracking-widest hover:text-primary transition-colors">
+                            Return to Terminal
+                        </button>
+                    </div>
+                `;
+                    });
+                });
+            </script>
+    </section>
+</body>
+
+</html>

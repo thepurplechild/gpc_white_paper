@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Gravity - Private Network Stats</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../globals/interactions.css">
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="../globals/interactions.js" defer></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#a08c5a",
+                        "background-light": "#f7f7f6",
+                        "background-dark": "#0B0E11",
+                        "surface-dark": "#141821",
+                        "border-dark": "#3b3830",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono-alt": ["IBM Plex Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0B0E11;
+        }
+
+        .edge-mask-top {
+            background: linear-gradient(to bottom, #0B0E11 0%, transparent 100%);
+            height: 15vh;
+            pointer-events: none;
+        }
+
+        .edge-mask-bottom {
+            background: linear-gradient(to top, #0B0E11 0%, transparent 100%);
+            height: 15vh;
+            pointer-events: none;
+        }
+
+        .signal-underline {
+            height: 1px;
+            background: #a08c5a;
+            width: 100%;
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-white scroll-snap-enabled">
+    <section class="section-block">
+        <!-- Main Viewport Section -->
+        <div class="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden">
+            <!-- Edge Masks -->
+            <div class="absolute top-0 left-0 w-full z-10 edge-mask-top"></div>
+            <div class="absolute bottom-0 left-0 w-full z-10 edge-mask-bottom"></div>
+            <!-- Navigation Placeholder (Integrated Style) -->
+            <header class="fixed top-0 left-0 w-full z-20 px-10 py-6">
+                <div class="max-w-[1200px] mx-auto flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-primary scale-110">database</span>
+                        <h1 class="font-display font-bold text-lg uppercase tracking-widest text-white">Gravity</h1>
+                    </div>
+                    <div class="hidden md:flex items-center gap-8">
+                        <a class="text-[10px] uppercase tracking-[0.2em] text-white/50 hover:text-primary transition-colors"
+                            href="#">Network</a>
+                        <a class="text-[10px] uppercase tracking-[0.2em] text-white/50 hover:text-primary transition-colors"
+                            href="#">Infrastructure</a>
+                        <a class="text-[10px] uppercase tracking-[0.2em] text-white/50 hover:text-primary transition-colors"
+                            href="#">Access</a>
+                        <button
+                            class="bg-primary/10 border border-primary/20 text-primary px-6 py-2 rounded-lg text-[10px] uppercase tracking-[0.2em] hover:bg-primary hover:text-background-dark transition-all">
+                            Request Entry
+                        </button>
+                    </div>
+                </div>
+            </header>
+            <!-- Main Content Area -->
+            <main class="relative z-0 w-full max-w-[960px] px-6 py-20 flex flex-col items-center">
+                <!-- SignalLine Component -->
+                <div class="mb-24 w-full text-center">
+                    <h3
+                        class="font-display text-white tracking-tight text-xl md:text-2xl font-light leading-relaxed max-w-2xl mx-auto">
+                        We do not run a marketplace. We operate a <span class="text-primary font-medium">private trust
+                            network</span> for high-value transactions.
+                    </h3>
+                    <div class="signal-underline"></div>
+                </div>
+                <!-- AuthorityPanel Stack -->
+                <div class="flex flex-col gap-8 w-full">
+                    <!-- Panel 1 -->
+                    <div
+                        class="authority-panel opacity-0 flex flex-col md:flex-row items-stretch w-full rounded-xl overflow-hidden bg-surface-dark border border-white/5 group hover:border-primary/30 transition-all duration-500">
+                        <div
+                            class="md:w-1/3 flex items-center justify-center p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/5">
+                            <span
+                                class="font-mono-alt text-4xl md:text-5xl font-bold text-primary tracking-tighter">72,000+</span>
+                        </div>
+                        <div class="flex-1 flex flex-col justify-center p-8 md:p-12">
+                            <p class="text-[10px] uppercase tracking-[0.3em] text-primary/60 mb-2">Network Capacity</p>
+                            <h4 class="text-white text-lg md:text-xl font-medium tracking-tight">Members in Controlled
+                                Network</h4>
+                            <div class="mt-6 w-full bg-white/5 h-[1px] relative overflow-hidden">
+                                <div class="absolute top-0 left-0 h-full bg-primary/40 w-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Panel 2 -->
+                    <div
+                        class="authority-panel opacity-0 flex flex-col md:flex-row items-stretch w-full rounded-xl overflow-hidden bg-surface-dark border border-white/5 group hover:border-primary/30 transition-all duration-500">
+                        <div
+                            class="md:w-1/3 flex items-center justify-center p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/5">
+                            <span
+                                class="font-mono-alt text-4xl md:text-5xl font-bold text-primary tracking-tighter">8,000+</span>
+                        </div>
+                        <div class="flex-1 flex flex-col justify-center p-8 md:p-12">
+                            <p class="text-[10px] uppercase tracking-[0.3em] text-primary/60 mb-2">Verified Profiles</p>
+                            <h4 class="text-white text-lg md:text-xl font-medium tracking-tight">High-Spend Behavioral
+                                Profiles</h4>
+                            <div class="mt-6 w-full bg-white/5 h-[1px] relative overflow-hidden">
+                                <div class="absolute top-0 left-0 h-full bg-primary/40 w-2/3"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Panel 3 -->
+                    <div
+                        class="authority-panel opacity-0 flex flex-col md:flex-row items-stretch w-full rounded-xl overflow-hidden bg-surface-dark border border-white/5 group hover:border-primary/30 transition-all duration-500">
+                        <div
+                            class="md:w-1/3 flex items-center justify-center p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/5">
+                            <span class="font-mono-alt text-4xl md:text-5xl font-bold text-primary tracking-tighter">30
+                                Years</span>
+                        </div>
+                        <div class="flex-1 flex flex-col justify-center p-8 md:p-12">
+                            <p class="text-[10px] uppercase tracking-[0.3em] text-primary/60 mb-2">Established Legacy
+                            </p>
+                            <h4 class="text-white text-lg md:text-xl font-medium tracking-tight">Offline Trust
+                                Infrastructure</h4>
+                            <div class="mt-6 w-full bg-white/5 h-[1px] relative overflow-hidden">
+                                <div class="absolute top-0 left-0 h-full bg-primary/40 w-[95%]"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Footer Stats Hint -->
+                <div class="mt-20 flex flex-wrap justify-center gap-12 opacity-30 group">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">security</span>
+                        <span class="text-[10px] uppercase tracking-widest font-mono-alt">Encrypted Core</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">verified_user</span>
+                        <span class="text-[10px] uppercase tracking-widest font-mono-alt">Zero Knowledge Protocol</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">lan</span>
+                        <span class="text-[10px] uppercase tracking-widest font-mono-alt">Direct Node Access</span>
+                    </div>
+                </div>
+            </main>
+        </div>
+        <!-- Background Decoration -->
+        <div class="fixed inset-0 pointer-events-none -z-10 opacity-20">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[100px]"></div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Increase scroll resistance (decrease speed factor)
+            // The global interactions.js sets it to 0.7. We'll wait a bit for it to init then override.
+            const checkLenis = setInterval(() => {
+                if (window.lenis) {
+                    window.lenis.options.duration = 1.2 / 0.6;
+                    clearInterval(checkLenis);
+                }
+            }, 100);
+
+            // 2. Staggered entrance for AuthorityPanels
+            const panels = document.querySelectorAll('.authority-panel');
+
+            gsap.to(panels, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                stagger: 0.6,
+                ease: "power2.out",
+                scrollTrigger: {
+                    trigger: ".flex-col.gap-8.w-full",
+                    start: "top bottom-=100px",
+                    toggleActions: "play none none none"
+                }
+            });
+
+            // Set initial state for panels
+            gsap.set(panels, { y: 20, opacity: 0 });
+        });
+    </script>
+</body>
+
+</html>

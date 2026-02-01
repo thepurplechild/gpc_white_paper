@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>The Proof - Minimalist Stack (V1)</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=IBM+Plex+Sans:wght@300;400&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="../globals/interactions.css">
+    <script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="../globals/interactions.js" defer></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#a08c5a",
+                        "background-light": "#f7f7f6",
+                        "background-dark": "#0B0E11",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "terminal": ["IBM Plex Sans", "monospace"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.04;
+            background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuAlQ9MnIK5Li0tLmDTPBM3larEwEgRkQdm32LH5Gbqyg1EHxpWa7Gc-Oq4ajjXE2upCacj8GPejnTtUvmh7WSQ3iA0KUnMkn9aPkyxdu8tyOMTs52hzQpIOyJohTzvhmnSzWSL2mj3KxawHywBiMCplQ7mHYqq_UjKzRH7ax2-sir4wQXY2udiYjlfuN19rg5OoXAlxNqwCudYrhodyaC4vAyMU7y_SBCO50oVCFxQ-T6EbToy7BbgeRnnvvqdjAOdWfjr5SEcFdMpF)
+        }
+
+        body {
+            background-color: #0B0E11;
+            -webkit-font-smoothing: antialiased
+        }
+    </style>
+</head>
+
+<body class="bg-background-dark font-display selection:bg-primary selection:text-background-dark scroll-snap-enabled">
+    <section class="section-block">
+        <!-- Grain Texture Overlay -->
+        <div class="grain-overlay"></div>
+        <div class="relative flex min-h-screen flex-col items-center justify-between py-12 px-6">
+            <!-- Top Navigation (Modified TopNavBar) -->
+            <header
+                class="w-full max-w-5xl flex items-center justify-between border-b border-primary/20 pb-6 opacity-60">
+                <div class="flex items-center gap-3">
+                    <div class="size-6 text-primary">
+                        <span class="material-symbols-outlined text-2xl">shield_person</span>
+                    </div>
+                    <h2 class="text-white text-xs font-bold tracking-[0.2em] uppercase">Private Terminal</h2>
+                </div>
+                <nav class="hidden md:flex items-center gap-10">
+                    <a class="text-white/40 hover:text-primary text-[10px] uppercase tracking-widest transition-colors"
+                        href="#">Proof</a>
+                    <a class="text-white/40 hover:text-primary text-[10px] uppercase tracking-widest transition-colors"
+                        href="#">Network</a>
+                    <a class="text-white/40 hover:text-primary text-[10px] uppercase tracking-widest transition-colors"
+                        href="#">Vault</a>
+                </nav>
+                <button
+                    class="text-[10px] uppercase tracking-widest border border-primary/30 px-4 py-1.5 rounded-full text-primary hover:bg-primary hover:text-background-dark transition-all">
+                    Access
+                </button>
+            </header>
+            <!-- Main Content (Minimalist Stack) -->
+            <main class="flex-1 flex flex-col items-center justify-center w-full max-w-4xl py-24 space-y-24">
+                <!-- Headline (Modified HeadlineText) -->
+                <div class="text-center">
+                    <h1 class="text-white tracking-[0.3em] text-sm md:text-lg font-light uppercase opacity-90 mb-2">The
+                        Signal</h1>
+                    <h2 class="text-white tracking-[0.05em] text-4xl md:text-6xl font-bold leading-tight">THE PROOF OF
+                        AUTHORITY</h2>
+                </div>
+                <!-- Metrics Stack (Modified Stats) -->
+                <div class="flex flex-col items-center gap-24 w-full">
+                    <div class="flex flex-col items-center group">
+                        <span
+                            class="text-primary tracking-tighter text-6xl md:text-8xl font-bold leading-none mb-4 group-hover:scale-105 transition-transform duration-700">₹4.2L</span>
+                        <p class="text-white/40 text-xs md:text-sm font-medium tracking-[0.2em] uppercase">Avg Vault
+                            Transaction Size</p>
+                    </div>
+                    <div class="flex flex-col items-center group">
+                        <span
+                            class="text-primary tracking-tighter text-6xl md:text-8xl font-bold leading-none mb-4 group-hover:scale-105 transition-transform duration-700">₹48
+                            Cr</span>
+                        <p class="text-white/40 text-xs md:text-sm font-medium tracking-[0.2em] uppercase">GMV Under
+                            Influence</p>
+                    </div>
+                    <div class="flex flex-col items-center group">
+                        <span
+                            class="text-primary tracking-tighter text-6xl md:text-8xl font-bold leading-none mb-4 group-hover:scale-105 transition-transform duration-700">Delhi
+                            NCR Core</span>
+                        <p class="text-white/40 text-xs md:text-sm font-medium tracking-[0.2em] uppercase">Network
+                            Density</p>
+                    </div>
+                </div>
+                <!-- Bottom Statement (Modified BodyText) -->
+                <div class="w-full flex flex-col items-center space-y-8">
+                    <div class="w-16 h-px bg-primary/40"></div>
+                    <p
+                        class="text-white/60 font-terminal text-sm md:text-base font-light tracking-wide text-center max-w-lg">
+                        This system compounds with every verified interaction.
+                    </p>
+                </div>
+            </main>
+            <!-- Footer (Modified Footer) -->
+            <footer
+                class="w-full max-w-5xl flex flex-col md:flex-row items-center justify-between gap-6 border-t border-primary/10 pt-10 pb-4">
+                <div class="flex gap-8">
+                    <a class="text-white/30 hover:text-primary text-[10px] uppercase tracking-widest transition-colors"
+                        href="#">Privacy</a>
+                    <a class="text-white/30 hover:text-primary text-[10px] uppercase tracking-widest transition-colors"
+                        href="#">Terms</a>
+                    <a class="text-white/30 hover:text-primary text-[10px] uppercase tracking-widest transition-colors"
+                        href="#">Security</a>
+                </div>
+                <p class="text-white/20 text-[10px] uppercase tracking-widest font-terminal italic">
+                    © 2024 Private Terminal Layer 4.V1
+                </p>
+                <div class="flex items-center gap-2 text-primary/40">
+                    <span class="material-symbols-outlined text-lg">terminal</span>
+                    <span class="text-[10px] tracking-widest uppercase">Verified Authority</span>
+                </div>
+            </footer>
+        </div>
+        <!-- Decorative Edge Gradient -->
+        <div class="fixed top-0 left-0 w-full h-32 bg-gradient-to-b from-primary/5 to-transparent pointer-events-none">
+        </div>
+        <div
+            class="fixed bottom-0 left-0 w-full h-32 bg-gradient-to-t from-primary/5 to-transparent pointer-events-none">
+        </div>
+    </section>
+</body>
+
+</html>
